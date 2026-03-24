@@ -162,6 +162,7 @@
 # SPDX-FileCopyrightText: 2025 slarticodefast <161409025+slarticodefast@users.noreply.github.com>
 # SPDX-FileCopyrightText: 2025 taydeo <td12233a@gmail.com>
 # SPDX-FileCopyrightText: 2026 ThatOneMoon <juozas.dringelis@gmail.com>
+# SPDX-FileCopyrightText: 2026 Iced-Coded <volkogon212@gmail.com>
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
 
@@ -223,6 +224,9 @@
 
 - type: Tag
   id: AutoinjectorCartrige
+
+- type: Tag
+  id: ArmorPatch
 
 - type: Tag
   id: Balloon
@@ -859,7 +863,6 @@
 - type: Tag
   id: GrenadeFlashBang
 
-
 - type: Tag
   id: HudMedical
 
@@ -872,7 +875,7 @@
 - type: Tag
   id: GorillaGauntlet
 
-- type: Tag  
+- type: Tag
   id: GunUpgradeDamage
 
 - type: Tag
@@ -1019,13 +1022,11 @@
 - type: Tag
   id: ImprovisedShotgun
 
-
 - type: Tag
   id: JawsOfLife
 
 - type: Tag # Jaws of Life Arms
   id: JWLArms
-
 
 - type: Tag
   id: Kangaroo
@@ -1545,8 +1546,6 @@
 - type: Tag
   id: Smokable
 
-
-
 - type: Tag
   id: SnowyLabs
 
@@ -1846,5 +1845,4 @@
 
 - type: Tag
   id: XrayVisible
-
 # ALPHABETICAL

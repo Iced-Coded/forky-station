@@ -50,6 +50,7 @@
 # SPDX-FileCopyrightText: 2026 Tea <Xerithin@gmail.com>
 # SPDX-FileCopyrightText: 2026 Terkala <appleorange64@gmail.com>
 # SPDX-FileCopyrightText: 2026 marc-pelletier <113944176+marc-pelletier@users.noreply.github.com>
+# SPDX-FileCopyrightText: 2026 Iced-Coded <volkogon212@gmail.com>
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
 
@@ -64,37 +65,49 @@
   abstract: true
   description: A standard Type I armored vest that provides decent protection against most types of damage.
   components:
-  - type: Sprite
-    sprite: _Funkystation/Clothing/OuterClothing/Vests/security.rsi
-  - type: Clothing
-    sprite: _Funkystation/Clothing/OuterClothing/Vests/security.rsi
-  - type: Armor #Based on /tg/ but slightly compensated to fit the fact that armor stacks in SS14.
-    modifiers:
-      coefficients:
-        Blunt: 0.65
-        Slash: 0.65
-        Piercing: 0.65 #Can save you, but bullets will still hurt. Will take about 10 shots from a Viper before critting, as opposed to 7 while unarmored and 16~ with a bulletproof vest.
-        Heat: 0.80
-  - type: ExplosionResistance
-    damageCoefficient: 0.90
-  - type: StaminaResistance
-    damageCoefficient: 0.85
-  - type: Tag
-    tags:
-      - Armor
-      - WhitelistChameleon
-  - type: Stainable
-    clothingVisuals:
-      outerClothing:
-      - sprite: _Gabystation/Effects/blood.rsi
-        state: armorblood
-    iconVisuals:
-    - sprite: _Gabystation/Effects/blood.rsi
-      state: armorbloodicon
+    - type: Sprite
+      sprite: _Funkystation/Clothing/OuterClothing/Vests/security.rsi
+    - type: Clothing
+      sprite: _Funkystation/Clothing/OuterClothing/Vests/security.rsi
+    - type: Armor #Based on /tg/ but slightly compensated to fit the fact that armor stacks in SS14.
+      modifiers:
+        coefficients:
+          Blunt: 0.65
+          Slash: 0.65
+          Piercing: 0.65 #Can save you, but bullets will still hurt. Will take about 10 shots from a Viper before critting, as opposed to 7 while unarmored and 16~ with a bulletproof vest.
+          Heat: 0.80
+    - type: ExplosionResistance
+      damageCoefficient: 0.90
+    - type: StaminaResistance
+      damageCoefficient: 0.85
+    - type: Tag
+      tags:
+        - Armor
+        - WhitelistChameleon
+    - type: Stainable
+      clothingVisuals:
+        outerClothing:
+          - sprite: _Gabystation/Effects/blood.rsi
+            state: armorblood
+      iconVisuals:
+        - sprite: _Gabystation/Effects/blood.rsi
+          state: armorbloodicon
+    - type: ItemSlots
+      slots:
+        patch_slot:
+          name: Armor Patch
+          insertVerbText: Put on Patch
+          ejectVerbText: Remove Patch
+          whitelist:
+            tags:
+              - ArmorPatch
+    - type: ContainerContainer
+      containers:
+        patch_slot: !type:ContainerSlot {}
 
 #Standard armor vest, allowed for security
 - type: entity
-  parent: [ BaseSecurityBartenderContraband, ClothingOuterArmorBase]
+  parent: [BaseSecurityBartenderContraband, ClothingOuterArmorBase]
   id: ClothingOuterArmorBasic
 
 #Alternate / slim basic armor vest
@@ -111,23 +124,23 @@
   name: riot suit
   description: A suit of semi-flexible polycarbonate body armor with heavy padding to protect against melee attacks. Perfect for fighting delinquents around the station.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/riot.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/riot.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.4
-        Slash: 0.4
-        Piercing: 0.7
-        Heat: 0.9
-        Caustic: 0.9
-  - type: ExplosionResistance
-    damageCoefficient: 0.9
-  - type: StaminaResistance
-    damageCoefficient: 0.85
-  - type: GroupExamine
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/riot.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/riot.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.4
+          Slash: 0.4
+          Piercing: 0.7
+          Heat: 0.9
+          Caustic: 0.9
+    - type: ExplosionResistance
+      damageCoefficient: 0.9
+    - type: StaminaResistance
+      damageCoefficient: 0.85
+    - type: GroupExamine
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowBackStorageClothingCombat, BaseSecurityContraband]
@@ -135,21 +148,21 @@
   name: bulletproof suit
   description: A Type III heavy bulletproof suit that excels in protecting the wearer against traditional projectile weaponry and explosives to a minor extent.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.4
-        Heat: 0.9
-  - type: ExplosionResistance
-    damageCoefficient: 0.80
-  - type: StaminaResistance
-    damageCoefficient: 0.85
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/bulletproof.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.7
+          Slash: 0.7
+          Piercing: 0.4
+          Heat: 0.9
+    - type: ExplosionResistance
+      damageCoefficient: 0.80
+    - type: StaminaResistance
+      damageCoefficient: 0.85
 
 - type: entity
   parent: ClothingOuterArmorBase
@@ -157,157 +170,157 @@
   name: reflective vest
   description: An armored vest with advanced shielding to protect against energy weapons.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.9
-        Slash: 0.9
-        Piercing: 0.9
-        Heat: 0.4 # this technically means it protects against fires pretty well? -heat is just for lasers and stuff, not atmos temperature
-  - type: StaminaResistance
-    damageCoefficient: 0.85
-  - type: Reflect
-    reflectProb: 1
-    reflects:
-      - Energy
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/armor_reflec.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.9
+          Slash: 0.9
+          Piercing: 0.9
+          Heat: 0.4 # this technically means it protects against fires pretty well? -heat is just for lasers and stuff, not atmos temperature
+    - type: StaminaResistance
+      damageCoefficient: 0.85
+    - type: Reflect
+      reflectProb: 1
+      reflects:
+        - Energy
 
 - type: entity
-  parent: [ClothingOuterBaseLarge, AllowBackStorageClothingCombat, BaseSyndicateContraband ]
+  parent: [ClothingOuterBaseLarge, AllowBackStorageClothingCombat, BaseSyndicateContraband]
   id: ClothingOuterArmorRaid
   name: syndicate raid suit
   description: A somewhat flexible and well-armored suit with a powerful shoulder mounted flashlight manufactured in the Gorlex Marauder's iconic blood-red color scheme, it does not protect its wearer from space.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/syndie-raid.rsi
-    layers:
-    - state: icon
-    - state: light-overlay
-      visible: false
-      shader: unshaded
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/syndie-raid.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.35
-        Slash: 0.35
-        Piercing: 0.35
-        Heat: 0.35
-        Caustic: 0.5
-  - type: ExplosionResistance
-    damageCoefficient: 0.35
-  - type: StaminaResistance
-    damageCoefficient: 0.8
-  #- type: StaminaResistance
-  #  damageCoefficient: 0.45
-  - type: ClothingSpeedModifier
-    walkModifier: 0.9
-    sprintModifier: 0.9
-  #Shoulder mounted flashlight
-  - type: ToggleableLightVisuals
-    spriteLayer: light
-    clothingVisuals:
-      outerClothing:
-      - state: equipped-OUTERCLOTHING-light
-        shader: unshaded
-      outerClothing-vox:
-      - state: equipped-OUTERCLOTHING-light-vox
-        shader: unshaded
-  - type: Appearance
-  - type: HandheldLight
-    addPrefix: false
-    blinkingBehaviourId: blinking
-    radiatingBehaviourId: radiating
-  - type: PointLight
-    enabled: false
-    color: "#80ff80"
-    radius: 5
-    energy: 2
-    mask: /Textures/Effects/LightMasks/cone.png
-    autoRot: true
-    netsync: false
-  - type: LightBehaviour
-    behaviours:
-      - !type:FadeBehaviour
-        id: radiating
-        interpolate: Linear
-        maxDuration: 2.0
-        startValue: 3.0
-        endValue: 2.0
-        isLooped: true
-        reverseWhenFinished: true
-      - !type:PulseBehaviour
-        id: blinking
-        interpolate: Nearest
-        maxDuration: 1.0
-        minValue: 0.1
-        maxValue: 2.0
-        isLooped: true
-  - type: Battery
-    maxCharge: 600
-    startingCharge: 600
-  - type: BatterySelfRecharger
-    autoRecharge: true
-    autoRechargeRate: 2
-  - type: Item
-    size: Normal
-  - type: Tag
-    tags:
-      - SpecialArmor
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/syndie-raid.rsi
+      layers:
+        - state: icon
+        - state: light-overlay
+          visible: false
+          shader: unshaded
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/syndie-raid.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.35
+          Slash: 0.35
+          Piercing: 0.35
+          Heat: 0.35
+          Caustic: 0.5
+    - type: ExplosionResistance
+      damageCoefficient: 0.35
+    - type: StaminaResistance
+      damageCoefficient: 0.8
+    #- type: StaminaResistance
+    #  damageCoefficient: 0.45
+    - type: ClothingSpeedModifier
+      walkModifier: 0.9
+      sprintModifier: 0.9
+    #Shoulder mounted flashlight
+    - type: ToggleableLightVisuals
+      spriteLayer: light
+      clothingVisuals:
+        outerClothing:
+          - state: equipped-OUTERCLOTHING-light
+            shader: unshaded
+        outerClothing-vox:
+          - state: equipped-OUTERCLOTHING-light-vox
+            shader: unshaded
+    - type: Appearance
+    - type: HandheldLight
+      addPrefix: false
+      blinkingBehaviourId: blinking
+      radiatingBehaviourId: radiating
+    - type: PointLight
+      enabled: false
+      color: "#80ff80"
+      radius: 5
+      energy: 2
+      mask: /Textures/Effects/LightMasks/cone.png
+      autoRot: true
+      netsync: false
+    - type: LightBehaviour
+      behaviours:
+        - !type:FadeBehaviour
+          id: radiating
+          interpolate: Linear
+          maxDuration: 2.0
+          startValue: 3.0
+          endValue: 2.0
+          isLooped: true
+          reverseWhenFinished: true
+        - !type:PulseBehaviour
+          id: blinking
+          interpolate: Nearest
+          maxDuration: 1.0
+          minValue: 0.1
+          maxValue: 2.0
+          isLooped: true
+    - type: Battery
+      maxCharge: 600
+      startingCharge: 600
+    - type: BatterySelfRecharger
+      autoRecharge: true
+      autoRechargeRate: 2
+    - type: Item
+      size: Normal
+    - type: Tag
+      tags:
+        - SpecialArmor
 
 - type: entity
-  parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat ]
+  parent: [ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat]
   id: ClothingOuterArmorCult
   name: acolyte armor
   description: An evil-looking piece of cult armor, made of bones.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/cult_armour.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/cult_armour.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.6
-        Heat: 0.5
-  - type: GroupExamine
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/cult_armour.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/cult_armour.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.6
+          Heat: 0.5
+    - type: GroupExamine
 
 - type: entity
-  parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat ]
+  parent: [ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat]
   id: ClothingOuterRobesBloodCult
   name: bloodcult robes
   description: An evil-looking cloth robe, dripping with blood and reinforced with armor plates, with an attached hood.
   components:
-  - type: Sprite
-    sprite: _Funkystation/BloodCult/Clothing/cult_robes.rsi
-  - type: Clothing
-    sprite: _Funkystation/BloodCult/Clothing/cult_robes.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.5
-        Heat: 0.5
-        Radiation: 0.5
-        Caustic: 0.5
-  - type: ExplosionResistance
-    damageCoefficient: 0.5
-  - type: StaminaResistance
-    damageCoefficient: 0.75
-  - type: ToggleableClothing
-    clothingPrototype: ClothingHeadHatHoodBloodCult
-    slot: head
-  - type: ContainerContainer
-    containers:
-      toggleable-clothing: !type:ContainerSlot {}
-  - type: GroupExamine
+    - type: Sprite
+      sprite: _Funkystation/BloodCult/Clothing/cult_robes.rsi
+    - type: Clothing
+      sprite: _Funkystation/BloodCult/Clothing/cult_robes.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.5
+          Heat: 0.5
+          Radiation: 0.5
+          Caustic: 0.5
+    - type: ExplosionResistance
+      damageCoefficient: 0.5
+    - type: StaminaResistance
+      damageCoefficient: 0.75
+    - type: ToggleableClothing
+      clothingPrototype: ClothingHeadHatHoodBloodCult
+      slot: head
+    - type: ContainerContainer
+      containers:
+        toggleable-clothing: !type:ContainerSlot {}
+    - type: GroupExamine
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowBackStorageClothingCombat]
@@ -315,25 +328,25 @@
   name: heavy armor suit
   description: A heavily armored suit that protects against excessive damage.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/heavy.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/heavy.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.2
-        Slash: 0.2
-        Piercing: 0.2
-        Heat: 0.5
-        Caustic: 0.75
-        Radiation: 0
-  - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
-  - type: GroupExamine
-  - type: ProtectedFromStepTriggers
-    slots: WITHOUT_POCKET
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/heavy.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/heavy.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.2
+          Slash: 0.2
+          Piercing: 0.2
+          Heat: 0.5
+          Caustic: 0.75
+          Radiation: 0
+    - type: ClothingSpeedModifier
+      walkModifier: 0.8
+      sprintModifier: 0.8
+    - type: GroupExamine
+    - type: ProtectedFromStepTriggers
+      slots: WITHOUT_POCKET
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -341,10 +354,10 @@
   name: green heavy armor suit
   description: A heavily armored suit with green accents that protects against excessive damage.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/heavygreen.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/heavygreen.rsi
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/heavygreen.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/heavygreen.rsi
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -352,10 +365,10 @@
   name: red heavy armor suit
   description: A heavily armored suit with red accents that protects against excessive damage.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/heavyred.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/heavyred.rsi
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/heavyred.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/heavyred.rsi
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -363,10 +376,10 @@
   name: blue magus armor
   description: An blue armored suit that provides good protection.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/magusblue.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/magusblue.rsi
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/magusblue.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/magusblue.rsi
 
 - type: entity
   parent: ClothingOuterArmorHeavy
@@ -374,10 +387,10 @@
   name: red magus armor
   description: A red armored suit that provides good protection.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/magusred.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/magusred.rsi
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/magusred.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/magusred.rsi
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowBackStorageClothingCombat, BaseCommandContraband]
@@ -385,109 +398,109 @@
   name: "captain's carapace"
   description: "An armored chestpiece that provides protection whilst still offering maximum mobility and flexibility. Issued only to the station's finest."
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/captain_carapace.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/captain_carapace.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.6
-        Heat: 0.5
-        Caustic: 0.9
-  - type: ExplosionResistance
-    damageCoefficient: 0.65
-  - type: StaminaResistance
-    damageCoefficient: 0.85
-  - type: ClothingSpeedModifier
-    walkModifier: 1.0
-    sprintModifier: 1.0
-  - type: HeldSpeedModifier
-  - type: GroupExamine
-  - type: Tag
-    tags:
-      - SpecialArmor
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/captain_carapace.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/captain_carapace.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.6
+          Heat: 0.5
+          Caustic: 0.9
+    - type: ExplosionResistance
+      damageCoefficient: 0.65
+    - type: StaminaResistance
+      damageCoefficient: 0.85
+    - type: ClothingSpeedModifier
+      walkModifier: 1.0
+      sprintModifier: 1.0
+    - type: HeldSpeedModifier
+    - type: GroupExamine
+    - type: Tag
+      tags:
+        - SpecialArmor
 
 - type: entity
-  parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat, AllowTankStorageClothing ]
+  parent: [ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat, AllowTankStorageClothing]
   id: ClothingOuterArmorChangeling
   name: chitinous armor
   description: Inflates the changeling's body into an all-consuming chitinous mass of armor.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/lingarmor.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/lingarmor.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.5
-        Heat: 0.9
-        Radiation: 0.8
-  - type: ExplosionResistance
-    damageCoefficient: 0.5
-  - type: StaminaResistance
-    damageCoefficient: 0.4
-  - type: ClothingSpeedModifier
-    walkModifier: 0.85
-    sprintModifier: 0.80
-  - type: HeldSpeedModifier
-  - type: GroupExamine
-  - type: ProtectedFromStepTriggers
-    slots: WITHOUT_POCKET
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/lingarmor.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/lingarmor.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.5
+          Heat: 0.9
+          Radiation: 0.8
+    - type: ExplosionResistance
+      damageCoefficient: 0.5
+    - type: StaminaResistance
+      damageCoefficient: 0.4
+    - type: ClothingSpeedModifier
+      walkModifier: 0.85
+      sprintModifier: 0.80
+    - type: HeldSpeedModifier
+    - type: GroupExamine
+    - type: ProtectedFromStepTriggers
+      slots: WITHOUT_POCKET
 
 - type: entity
-  parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat ]
+  parent: [ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat]
   id: ClothingOuterArmorBone
   name: bone armor
   description: Sits on you like a second skin.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.6
-        Slash: 0.8
-        Piercing: 0.4
-  - type: ExplosionResistance
-    damageCoefficient: 0.4
-  - type: ClothingSpeedModifier
-    walkModifier: 0.8
-  - type: HeldSpeedModifier
-  - type: GroupExamine
-  - type: Construction
-    graph: BoneArmor
-    node: armor
-  - type: ProtectedFromStepTriggers
-    slots: WITHOUT_POCKET
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/bone_armor.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.6
+          Slash: 0.8
+          Piercing: 0.4
+    - type: ExplosionResistance
+      damageCoefficient: 0.4
+    - type: ClothingSpeedModifier
+      walkModifier: 0.8
+    - type: HeldSpeedModifier
+    - type: GroupExamine
+    - type: Construction
+      graph: BoneArmor
+      node: armor
+    - type: ProtectedFromStepTriggers
+      slots: WITHOUT_POCKET
 
 - type: entity
-  parent: [ ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat ]
+  parent: [ClothingOuterBaseLarge, BaseMajorContraband, AllowBackStorageClothingCombat]
   id: ClothingOuterArmorPodWars
   name: ironclad II armor
   description: A repurposed suit of ironclad II armor, a relic of the pod wars.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/podwars_armor.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/podwars_armor.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.5
-        Slash: 0.5
-        Piercing: 0.6
-        Heat: 0.5
-  - type: GroupExamine
-  - type: ProtectedFromStepTriggers
-    slots: WITHOUT_POCKET
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/podwars_armor.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/podwars_armor.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.5
+          Slash: 0.5
+          Piercing: 0.6
+          Heat: 0.5
+    - type: GroupExamine
+    - type: ProtectedFromStepTriggers
+      slots: WITHOUT_POCKET
 
 # Assmos - Metal Hydrogen
 - type: entity
@@ -496,27 +509,27 @@
   name: metal hydrogen armor
   description: A superb armor made with the toughest and rarest materials available to man.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/metal_hydrogen_armor.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/metal_hydrogen_armor.rsi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.75
-        Slash: 0.8
-        Piercing: 0.8
-        Heat: 0.7
-  - type: ExplosionResistance
-    damageCoefficient: 0.90
-  - type: StaminaResistance
-    damageCoefficient: 0.75
-  - type: Construction
-    graph: MetalHydrogenArmor
-    node: armor
-  - type: Tag
-    tags:
-      - MetalHydrogenArmor
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/metal_hydrogen_armor.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/metal_hydrogen_armor.rsi
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.75
+          Slash: 0.8
+          Piercing: 0.8
+          Heat: 0.7
+    - type: ExplosionResistance
+      damageCoefficient: 0.90
+    - type: StaminaResistance
+      damageCoefficient: 0.75
+    - type: Construction
+      graph: MetalHydrogenArmor
+      node: armor
+    - type: Tag
+      tags:
+        - MetalHydrogenArmor
 
 - type: entity
   parent: [ClothingOuterBaseLarge, AllowBackStorageClothingCombat, AllowTankStorageClothing]
@@ -524,37 +537,37 @@
   name: atmosian armor
   description: An atmos fire suit bolstered by the defensive power of metal hydrogen using techniques passed down through generations of atmospheric technicians.
   components:
-  - type: Sprite
-    sprite: Clothing/OuterClothing/Armor/atmosian_armor.rsi
-  - type: Clothing
-    sprite: Clothing/OuterClothing/Armor/atmosian_armor.rsi
-  - type: PressureProtection
-    highPressureMultiplier: 0.02
-    lowPressureMultiplier: 1000
-  - type: TemperatureProtection
-    heatingCoefficient: 0.001
-    coolingCoefficient: 0.001
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.75
-        Slash: 0.70
-        Piercing: 0.80
-        Heat: 0.50
-        Cold: 0.80
-  - type: ExplosionResistance
-    damageCoefficient: 0.90
-  - type: FireResistance
-    damageCoefficient: 0.10
-  - type: StaminaResistance
-    damageCoefficient: 0.75
-  - type: ClothingSpeedModifier
-    walkModifier: 0.8
-    sprintModifier: 0.8
-  - type: HeldSpeedModifier
-  - type: GroupExamine
-  - type: ProtectedFromStepTriggers
-    slots: WITHOUT_POCKET
-  - type: Construction
-    graph: AtmosianArmor
-    node: armor
+    - type: Sprite
+      sprite: Clothing/OuterClothing/Armor/atmosian_armor.rsi
+    - type: Clothing
+      sprite: Clothing/OuterClothing/Armor/atmosian_armor.rsi
+    - type: PressureProtection
+      highPressureMultiplier: 0.02
+      lowPressureMultiplier: 1000
+    - type: TemperatureProtection
+      heatingCoefficient: 0.001
+      coolingCoefficient: 0.001
+    - type: Armor
+      modifiers:
+        coefficients:
+          Blunt: 0.75
+          Slash: 0.70
+          Piercing: 0.80
+          Heat: 0.50
+          Cold: 0.80
+    - type: ExplosionResistance
+      damageCoefficient: 0.90
+    - type: FireResistance
+      damageCoefficient: 0.10
+    - type: StaminaResistance
+      damageCoefficient: 0.75
+    - type: ClothingSpeedModifier
+      walkModifier: 0.8
+      sprintModifier: 0.8
+    - type: HeldSpeedModifier
+    - type: GroupExamine
+    - type: ProtectedFromStepTriggers
+      slots: WITHOUT_POCKET
+    - type: Construction
+      graph: AtmosianArmor
+      node: armor
