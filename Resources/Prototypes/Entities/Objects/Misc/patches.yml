@@ -1,0 +1,20 @@
+- type: entity
+  id: BaseArmorPatch
+  parent: BaseItem
+  abstract: true
+  components:
+    - type: Sprite
+      sprite: Objects/Misc/patches.rsi
+    - type: Tag
+      tags:
+        - ArmorPatch
+    - type: Item
+      size: Tiny
+
+- type: entity
+  id: ArmorPatchMedical
+  parent: BaseArmorPatch
+  name: Medical Patch
+  components:
+    - type: Sprite
+      state: medical
